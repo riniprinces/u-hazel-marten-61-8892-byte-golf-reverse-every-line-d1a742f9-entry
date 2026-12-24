@@ -1,0 +1,5 @@
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+const file = readdirSync('/input')[0];
+const lines = readFileSync('/input/' + file, 'utf8').split('\n');
+if (!lines.at(-1)) lines.length--;
+writeFileSync('/output/' + file.slice(0, -3) + '.out', lines.map((line) => [...line].reverse().join('') + '\n').join(''));
